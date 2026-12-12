@@ -1,1100 +1,586 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full bg-slate-50">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casa da Mãe do Eliseu — Portal da Transparência</title>
-    
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome CDN (v6.5.1 Stable) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            800: '#166534',
-                            900: '#14532d',
-                            dark: '#0a2e18'
-                        },
-                        gold: {
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                            700: '#a16207'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        
-        .gold-gradient {
-            background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
-        }
-        
-        .brand-gradient {
-            background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Casa da Mãe do Eliseu — Portal da Transparência Solidária</title>
+  <meta name="description" content="Prestação de contas aberta da reconstrução da casa da mãe de Eliseu Fernandes Laurindo: doações recebidas, despesas com comprovantes, etapas da obra e como contribuir via Pix.">
+  <meta name="author" content="Eliseu Fernandes Laurindo">
+  <meta name="generator" content="Executive Digital">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080B12" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://eliseuangelos.github.io/portal-transparencia/">
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-        }
+  <!-- Compartilhamento (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portal da Transparência Solidária">
+  <meta property="og:title" content="Casa da Mãe do Eliseu — Portal da Transparência">
+  <meta property="og:description" content="Acompanhe cada doação, cada despesa e cada etapa da reconstrução, com comprovantes. Contribua via Pix.">
+  <meta property="og:url" content="https://eliseuangelos.github.io/portal-transparencia/">
+  <meta property="og:image" content="https://eliseuangelos.github.io/portal-transparencia/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portal da Transparência Solidária — Casa da Mãe do Eliseu">
+  <meta name="twitter:card" content="summary_large_image">
 
-        @keyframes progressPulse {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+  <!-- Ícones e aplicativo -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
-        .animated-bar {
-            background-size: 200% 200%;
-            animation: progressPulse 4s ease infinite;
-        }
+  <!-- Estilos, fontes e scripts locais (sem CDN) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script src="assets/js/portal.js" defer></script>
 
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Casa da Mãe do Eliseu — Portal da Transparência Solidária",
+    "description": "Prestação de contas aberta da reconstrução da casa da mãe de Eliseu Fernandes Laurindo.",
+    "url": "https://eliseuangelos.github.io/portal-transparencia/",
+    "inLanguage": "pt-BR",
+    "author": { "@type": "Person", "name": "Eliseu Fernandes Laurindo" }
+  }
+  </script>
 </head>
-<body class="min-h-full flex flex-col antialiased text-slate-800">
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="liveRegion" class="visually-hidden" role="status" aria-live="polite"></div>
 
-    <!-- TOP ANNOUNCEMENT / STATUS BAR -->
-    <div id="statusBanner" class="bg-brand-dark text-slate-200 text-xs py-2 px-4 flex flex-wrap justify-between items-center border-b border-brand-800 gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="font-medium">Fonte de Dados Atual:</span>
-            <span id="dataSourceBadge" class="bg-brand-800 text-emerald-200 text-[11px] px-2 py-0.5 rounded font-mono">GitHub CSV (`dados/`)</span>
-            <span id="lastUpdateText" class="text-slate-300 ml-2 border-l border-slate-700 pl-2 font-medium">Este site foi atualizado pela última vez em: Carregando...</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <a href="https://wa.me/5547984951813" target="_blank" rel="noopener noreferrer" 
-               class="text-emerald-400 hover:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-800">
-                <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
-                <span>Falar com Eliseu Fernandes Laurindo</span>
-            </a>
-            <button id="btnFetchCSV" onclick="PortalApp.loadCSVData()" class="hover:text-gold-400 text-xs flex items-center gap-1 transition-colors">
-                <i class="fa-solid fa-rotate"></i> Atualizar Dados
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio">
+        <span class="brand__mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-house"></use></svg></span>
+        <span class="brand__text">
+          <span class="brand__name">Casa da Mãe do Eliseu</span>
+          <span class="brand__product">Portal da Transparência Solidária</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Seções do portal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#resumo">Resumo</a></li>
+          <li><a class="site-nav__link" href="#doacoes">Doações</a></li>
+          <li><a class="site-nav__link" href="#despesas">Despesas</a></li>
+          <li><a class="site-nav__link" href="#etapas">Etapas</a></li>
+          <li><a class="site-nav__link" href="#duvidas">Dúvidas</a></li>
+          <li><a class="site-nav__link" href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary header-cta" href="#contribuir">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pix"></use></svg>Contribuir
+        </a>
+        <button type="button" class="btn btn--secondary btn--icon" id="themeToggle" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <button type="button" class="btn btn--secondary btn--icon nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menu">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <noscript>
+      <div class="container">
+        <p class="noscript-box">Para ver as tabelas e os gráficos, ative o JavaScript do navegador. As planilhas também podem ser abertas diretamente:
+          <a href="dados/doacoes.csv">doações</a>, <a href="dados/despesas.csv">despesas</a> e <a href="dados/fases.csv">etapas da obra</a>.</p>
+      </div>
+    </noscript>
+
+    <!-- Abertura e contribuição -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <p class="hero__kicker">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-heart"></use></svg>
+            Campanha solidária com prestação de contas aberta
+          </p>
+          <h1 class="hero__title" id="titulo-principal">Casa da Mãe do Eliseu</h1>
+          <p class="hero__lead">Acompanhe cada doação, cada despesa e cada passo da reconstrução da casa da minha mãe. Tudo o que entra e tudo o que sai fica registrado aqui, com comprovantes.</p>
+          <div class="hero__meta">
+            <p class="update-status" id="updateStatus">
+              <span class="update-status__dot" aria-hidden="true"></span>
+              <span id="lastUpdateText">Carregando dados…</span>
+            </p>
+            <button type="button" class="btn btn--secondary" id="btnFetchCSV">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-rotate"></use></svg>Atualizar dados
             </button>
+          </div>
         </div>
+
+        <aside class="pix-card" id="contribuir" aria-labelledby="pix-titulo">
+          <div class="pix-card__header">
+            <span class="pix-card__logo"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pix"></use></svg></span>
+            <div>
+              <h2 class="pix-card__title" id="pix-titulo">Contribua com Pix</h2>
+              <p class="pix-card__subtitle">Doe qualquer valor pela chave abaixo.</p>
+            </div>
+          </div>
+
+          <div class="pix-key">
+            <div>
+              <span class="pix-key__label" id="pixKeyLabel">Chave Pix (celular)</span>
+              <span class="pix-key__value" id="pixKey">(47) 98495-1813</span>
+            </div>
+            <button type="button" class="btn btn--on-brand btn--block" data-copy="47984951813" data-copy-announce="(47) 98495-1813" aria-describedby="pixKeyLabel pixKey">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-copy"></use></svg><span data-copy-text>Copiar chave</span>
+            </button>
+          </div>
+
+          <dl class="pix-details">
+            <div><dt>Favorecido</dt><dd>Eliseu Fernandes Laurindo</dd></div>
+            <div><dt>Instituição</dt><dd>Caixa Econômica Federal</dd></div>
+          </dl>
+
+          <p class="pix-card__note">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield"></use></svg>
+            <span>Antes de confirmar o Pix, verifique se o aplicativo do seu banco mostra este nome e esta instituição.</span>
+          </p>
+
+          <div class="pix-card__actions">
+            <a class="btn btn--whatsapp btn--block" href="https://wa.me/5547984951813?text=Ol%C3%A1%2C%20Eliseu!%20Vim%20pelo%20Portal%20da%20Transpar%C3%AAncia%20e%20gostaria%20de%20uma%20informa%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-whatsapp"></use></svg>Tirar dúvidas pelo WhatsApp<span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div id="alertBox" class="alert" role="alert" hidden>
+        <svg class="icon alert__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-warning"></use></svg>
+        <div class="alert__body">
+          <p class="alert__title" id="alertTitle">Não foi possível carregar os dados</p>
+          <p class="alert__message" id="alertMessage"></p>
+          <div class="alert__actions">
+            <button type="button" class="btn btn--secondary" id="alertRetry">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-rotate"></use></svg>Tentar novamente
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn btn--secondary btn--icon" id="alertClose" aria-label="Fechar aviso">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- MAIN HEADER -->
-    <header class="brand-gradient text-white shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-500/30 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                        <i class="fa-solid fa-house-chimney-heart text-gold-400"></i> Campanha Solidária Transparente
-                    </div>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-                        Casa da Mãe do Eliseu
-                    </h1>
-                    <p class="text-gold-400 text-lg font-medium mt-1">
-                        Portal da Transparência
-                    </p>
-                    <p class="text-slate-300 text-sm max-w-2xl mt-1">
-                        Acompanhe cada doação, cada despesa e cada passo da reconstrução da casa da minha mãe com total prestação de contas.
-                    </p>
-                </div>
+    <!-- Resumo financeiro -->
+    <section class="section" id="resumo" aria-labelledby="resumo-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="resumo-titulo">Resumo financeiro</h2>
+          <p class="section__desc">Valores calculados automaticamente a partir das planilhas de doações e despesas publicadas neste portal.</p>
+        </header>
+
+        <dl class="ledger">
+          <div class="ledger__item">
+            <dt class="ledger__label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-raised"></use></svg>Total arrecadado</dt>
+            <dd class="ledger__value" id="kpiTotalRaised">—</dd>
+            <dd class="ledger__hint" id="kpiDonationCount">Carregando…</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-receipt"></use></svg>Despesas pagas</dt>
+            <dd class="ledger__value" id="kpiTotalExpenses">—</dd>
+            <dd class="ledger__hint" id="kpiPaidExpensesCount">Carregando…</dd>
+          </div>
+          <div class="ledger__item ledger__item--balance" id="kpiSaldoCard">
+            <dt class="ledger__label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-wallet"></use></svg>Saldo disponível</dt>
+            <dd class="ledger__value" id="kpiBalance">—</dd>
+            <dd class="ledger__hint" id="kpiBalanceHint">Arrecadado menos despesas pagas</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clock"></use></svg>A pagar</dt>
+            <dd class="ledger__value" id="kpiPendingExpenses">—</dd>
+            <dd class="ledger__hint" id="kpiPendingExpensesCount">Carregando…</dd>
+          </div>
+          <div class="ledger__item">
+            <dt class="ledger__label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chart"></use></svg>Doação média</dt>
+            <dd class="ledger__value" id="kpiAverageDonation">—</dd>
+            <dd class="ledger__hint">Valor médio por doação</dd>
+          </div>
+        </dl>
+
+        <div class="charts">
+          <figure class="panel chart">
+            <figcaption>
+              <h3 class="chart__title">Arrecadado e despesas pagas</h3>
+              <p class="chart__desc">Comparação entre o total recebido e o total já gasto na obra.</p>
+            </figcaption>
+            <div class="chart__canvas">
+              <canvas id="financialComparisonChart" role="img" aria-label="Gráfico comparativo de valores, carregando"></canvas>
             </div>
+            <ul class="legend" id="comparisonLegend" aria-label="Valores do gráfico comparativo"></ul>
+          </figure>
+
+          <figure class="panel chart">
+            <figcaption>
+              <h3 class="chart__title">Formas de doação</h3>
+              <p class="chart__desc">Participação de cada forma de pagamento no total arrecadado.</p>
+            </figcaption>
+            <div class="chart__canvas">
+              <canvas id="paymentMethodsChart" role="img" aria-label="Gráfico de formas de doação, carregando"></canvas>
+            </div>
+            <ul class="legend" id="methodsLegend" aria-label="Valores por forma de doação"></ul>
+          </figure>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- CONTENT CONTAINER -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Doações -->
+    <section class="section" id="doacoes" aria-labelledby="doacoes-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="doacoes-titulo">Doações recebidas</h2>
+          <p class="section__desc">Lista pública das contribuições, com data, forma de pagamento e valor. Os nomes de quem doou não são publicados.</p>
+        </header>
 
-        <!-- NOTIFICATION ALERT BOX -->
-        <div id="alertBox" class="hidden rounded-2xl p-4 border flex items-start gap-3 shadow-sm transition-all duration-300">
-            <i id="alertIcon" class="fa-solid fa-circle-info text-xl mt-0.5"></i>
-            <div class="flex-1">
-                <h4 id="alertTitle" class="font-bold text-sm">Aviso</h4>
-                <p id="alertMessage" class="text-sm mt-0.5"></p>
+        <div class="panel table-panel">
+          <div class="table-panel__toolbar" role="search" aria-label="Filtrar doações">
+            <div class="field field--search">
+              <label class="field__label" for="donationSearch">Buscar</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg>
+                <input class="input input--search" type="search" id="donationSearch" placeholder="Valor, data ou observação" autocomplete="off">
+              </div>
             </div>
-            <button onclick="PortalApp.hideAlert()" class="text-slate-400 hover:text-slate-600 p-1">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <div class="field">
+              <label class="field__label" for="donationFilterPayment">Forma de pagamento</label>
+              <div class="select-wrap">
+                <select class="select" id="donationFilterPayment">
+                  <option value="ALL">Todas</option>
+                  <option value="PIX">PIX</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="donationSort">Ordenar por</label>
+              <div class="select-wrap">
+                <select class="select" id="donationSort">
+                  <option value="date-desc">Mais recentes</option>
+                  <option value="date-asc">Mais antigas</option>
+                  <option value="value-desc">Maior valor</option>
+                  <option value="value-asc">Menor valor</option>
+                </select>
+              </div>
+            </div>
+            <div class="field field--action">
+              <button type="button" class="btn btn--secondary" id="btnExportDonations">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-download"></use></svg>Baixar planilha<span class="visually-hidden"> de doações em CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table data-table--donations">
+              <caption class="visually-hidden">Doações recebidas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data e hora</th>
+                  <th scope="col">Forma de pagamento</th>
+                  <th scope="col" class="is-num">Valor</th>
+                  <th scope="col">Participação no total</th>
+                  <th scope="col">Observações</th>
+                </tr>
+              </thead>
+              <tbody id="donationsTableBody">
+                <tr class="empty-row"><td colspan="5">Carregando doações…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-panel__more" id="donationsMore" hidden>
+            <button type="button" class="btn btn--secondary" id="btnMoreDonations">Mostrar mais doações</button>
+          </div>
+
+          <div class="table-panel__footer">
+            <p id="donationsCountFooter" aria-live="polite">Carregando…</p>
+            <p class="total">Total arrecadado <strong class="total__value total__value--income" id="donationsTotalFooter">—</strong></p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 2. FINANCIAL INDICATOR CARDS (KPIs) -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            
-            <!-- KPI 1: Total Arrecadado -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between text-slate-500 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider">Total Arrecadado</span>
-                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
-                    </div>
-                </div>
-                <div>
-                    <div id="kpiTotalRaised" class="text-2xl font-extrabold text-slate-900">R$ 0,00</div>
-                    <span id="kpiDonationCount" class="text-xs text-slate-500 font-medium">0 doações registradas</span>
-                </div>
+    <!-- Despesas -->
+    <section class="section" id="despesas" aria-labelledby="despesas-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="despesas-titulo">Despesas da obra</h2>
+          <p class="section__desc">Gastos com materiais, mão de obra, equipamentos e serviços. Quando há comprovante, toque no nome do arquivo para abri-lo.</p>
+        </header>
+
+        <div class="panel table-panel">
+          <div class="table-panel__toolbar" role="search" aria-label="Filtrar despesas">
+            <div class="field field--search">
+              <label class="field__label" for="expenseSearch">Buscar</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg>
+                <input class="input input--search" type="search" id="expenseSearch" placeholder="Descrição, valor ou comprovante" autocomplete="off">
+              </div>
             </div>
-
-            <!-- KPI 2: Despesas Pagas -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between text-slate-500 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider">Despesas Pagas</span>
-                    <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
-                        <i class="fa-solid fa-receipt"></i>
-                    </div>
-                </div>
-                <div>
-                    <div id="kpiTotalExpenses" class="text-2xl font-extrabold text-slate-900">R$ 0,00</div>
-                    <span id="kpiPaidExpensesCount" class="text-xs text-slate-500 font-medium">0 despesas quitadas</span>
-                </div>
+            <div class="field">
+              <label class="field__label" for="expenseFilterCategory">Categoria</label>
+              <div class="select-wrap">
+                <select class="select" id="expenseFilterCategory">
+                  <option value="ALL">Todas</option>
+                  <option value="Materiais">Materiais</option>
+                  <option value="Mão de Obra">Mão de obra</option>
+                  <option value="Equipamentos">Equipamentos</option>
+                  <option value="Serviços">Serviços</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
             </div>
-
-            <!-- KPI 3: Saldo Disponível -->
-            <div id="kpiSaldoCard" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between text-slate-500 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider">Saldo Disponível</span>
-                    <div id="kpiSaldoIconBg" class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-                        <i id="kpiSaldoIcon" class="fa-solid fa-wallet"></i>
-                    </div>
-                </div>
-                <div>
-                    <div id="kpiBalance" class="text-2xl font-extrabold text-slate-900">R$ 0,00</div>
-                    <span class="text-xs text-slate-500 font-medium">Arrecadado − Pagos</span>
-                </div>
+            <div class="field">
+              <label class="field__label" for="expenseFilterStatus">Situação</label>
+              <div class="select-wrap">
+                <select class="select" id="expenseFilterStatus">
+                  <option value="ALL">Todas</option>
+                  <option value="Pago">Pagas</option>
+                  <option value="Pendente">Pendentes</option>
+                </select>
+              </div>
             </div>
-
-            <!-- KPI 5: Despesas Pendentes -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between text-slate-500 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider">Pendente/A Pagar</span>
-                    <div class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                    </div>
-                </div>
-                <div>
-                    <div id="kpiPendingExpenses" class="text-2xl font-extrabold text-slate-900">R$ 0,00</div>
-                    <span id="kpiPendingExpensesCount" class="text-xs text-slate-500 font-medium">0 a confirmar</span>
-                </div>
+            <div class="field field--action">
+              <button type="button" class="btn btn--secondary" id="btnExportExpenses">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-download"></use></svg>Baixar planilha<span class="visually-hidden"> de despesas em CSV</span>
+              </button>
             </div>
+          </div>
 
-            <!-- KPI 6: Doação Média -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between text-slate-500 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider">Doação Média</span>
-                    <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                </div>
-                <div>
-                    <div id="kpiAverageDonation" class="text-2xl font-extrabold text-slate-900">R$ 0,00</div>
-                    <span class="text-xs text-slate-500 font-medium">Por apoiador</span>
-                </div>
+          <div class="table-scroll">
+            <table class="data-table data-table--expenses">
+              <caption class="visually-hidden">Despesas da obra</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data e hora</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col" class="is-num">Valor</th>
+                  <th scope="col">Comprovante</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody">
+                <tr class="empty-row"><td colspan="6">Carregando despesas…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-panel__more" id="expensesMore" hidden>
+            <button type="button" class="btn btn--secondary" id="btnMoreExpenses">Mostrar mais despesas</button>
+          </div>
+
+          <div class="table-panel__footer">
+            <p id="expensesCountFooter" aria-live="polite">Carregando…</p>
+            <div class="totals">
+              <p class="total">A pagar <strong class="total__value total__value--warning" id="expensesPendingFooter">—</strong></p>
+              <p class="total">Total pago <strong class="total__value" id="expensesTotalFooter">—</strong></p>
             </div>
-
-        </section>
-
-        <!-- 3. COMPARISON & CHARTS SECTION -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between lg:col-span-2">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900">Balanço Financeiro Comparativo</h3>
-                        <p class="text-xs text-slate-500">Comparativo visual entre Arrecadação Total e Despesas</p>
-                    </div>
-                    <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">Sintético</span>
-                </div>
-                
-                <div class="relative w-full h-64 flex items-center justify-center">
-                    <canvas id="financialComparisonChart" class="w-full h-full"></canvas>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                <div class="mb-4">
-                    <h3 class="text-lg font-bold text-slate-900">Formas de Doação</h3>
-                    <p class="text-xs text-slate-500">Distribuição PIX vs. Dinheiro</p>
-                </div>
-                <div class="relative w-full h-64 flex items-center justify-center">
-                    <canvas id="paymentMethodsChart" class="w-full h-full"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. DONATIONS TABLE SECTION -->
-        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                        <h3 class="text-xl font-bold text-slate-900">Registro de Doações Arrecadadas</h3>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-0.5">Lista pública de contribuições recebidas para a obra</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input type="text" id="donationSearch" placeholder="Buscar doação..." oninput="PortalApp.renderDonations()" 
-                               class="pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 w-40 sm:w-52">
-                    </div>
-
-                    <select id="donationFilterPayment" onchange="PortalApp.renderDonations()" 
-                            class="py-1.5 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-700">
-                        <option value="ALL">Todas as Formas</option>
-                        <option value="PIX">Apenas PIX</option>
-                        <option value="Dinheiro">Apenas Dinheiro</option>
-                    </select>
-
-                    <select id="donationSort" onchange="PortalApp.renderDonations()" 
-                            class="py-1.5 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-700">
-                        <option value="date-desc">Mais Recentes</option>
-                        <option value="date-asc">Mais Antigas</option>
-                        <option value="value-desc">Maior Valor</option>
-                        <option value="value-asc">Menor Valor</option>
-                    </select>
-
-                    <button onclick="PortalApp.exportDonationsCSV()" title="Exportar Tabela em CSV" 
-                            class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs flex items-center gap-1 font-medium transition-colors">
-                        <i class="fa-solid fa-file-csv"></i> CSV
-                    </button>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                            <th class="py-3.5 px-6">Data e Hora</th>
-                            <th class="py-3.5 px-6">Forma de Pagamento</th>
-                            <th class="py-3.5 px-6">Valor do Aporte</th>
-                            <th class="py-3.5 px-6">% sobre Arrecadação</th>
-                            <th class="py-3.5 px-6">Observações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="donationsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-                </table>
-            </div>
-
-            <div class="p-4 bg-slate-50/80 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs sm:text-sm font-semibold text-slate-700 px-6">
-                <span id="donationsCountFooter">Exibindo 0 doações</span>
-                <div class="flex items-center gap-4">
-                    <span>Total Arrecadado:</span>
-                    <span id="donationsTotalFooter" class="text-lg font-extrabold text-emerald-800">R$ 0,00</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. EXPENSES TABLE SECTION -->
-        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                        <h3 class="text-xl font-bold text-slate-900">Prestação de Contas — Despesas da Obra</h3>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-0.5">Gastos com materiais de construção, mão de obra e serviços</p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input type="text" id="expenseSearch" placeholder="Buscar despesa..." oninput="PortalApp.renderExpenses()" 
-                               class="pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 w-40 sm:w-52">
-                    </div>
-
-                    <select id="expenseFilterCategory" onchange="PortalApp.renderExpenses()" 
-                            class="py-1.5 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-700">
-                        <option value="ALL">Todas Categorias</option>
-                        <option value="Materiais">Materiais</option>
-                        <option value="Mão de Obra">Mão de Obra</option>
-                        <option value="Equipamentos">Equipamentos</option>
-                        <option value="Serviços">Serviços</option>
-                        <option value="Outros">Outros</option>
-                    </select>
-
-                    <select id="expenseFilterStatus" onchange="PortalApp.renderExpenses()" 
-                            class="py-1.5 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-700">
-                        <option value="ALL">Todos os Status</option>
-                        <option value="Pago">Apenas Pagas</option>
-                        <option value="Pendente">Apenas Pendentes</option>
-                    </select>
-
-                    <button onclick="PortalApp.exportExpensesCSV()" title="Exportar Despesas em CSV" 
-                            class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs flex items-center gap-1 font-medium transition-colors">
-                        <i class="fa-solid fa-file-csv"></i> CSV
-                    </button>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                            <th class="py-3.5 px-6">Data/Hora</th>
-                            <th class="py-3.5 px-6">Descrição da Despesa</th>
-                            <th class="py-3.5 px-6">Categoria</th>
-                            <th class="py-3.5 px-6">Status</th>
-                            <th class="py-3.5 px-6">Valor em Reais</th>
-                            <th class="py-3.5 px-6">Comprovante/Ref.</th>
-                        </tr>
-                    </thead>
-                    <tbody id="expensesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-                </table>
-            </div>
-
-            <div class="p-4 bg-slate-50/80 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs sm:text-sm font-semibold text-slate-700 px-6">
-                <span id="expensesCountFooter">Exibindo 0 despesas</span>
-                <div class="flex items-center gap-6">
-                    <span>Pendentes: <strong id="expensesPendingFooter" class="text-amber-600">R$ 0,00</strong></span>
-                    <span>Total Pago: <strong id="expensesTotalFooter" class="text-lg font-extrabold text-rose-700">R$ 0,00</strong></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. PHASES OF WORK TABLE SECTION -->
-        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-blue-500"></span>
-                        <h3 class="text-xl font-bold text-slate-900">Fases do Trabalho / Etapas da Obra</h3>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-0.5">Acompanhamento do cronograma e evolução física dos serviços</p>
-                </div>
-
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="phaseSearch" placeholder="Buscar atividade..." oninput="PortalApp.renderPhases()" 
-                           class="pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 w-48 sm:w-64">
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                            <th class="py-3.5 px-6 w-36">Data</th>
-                            <th class="py-3.5 px-6">Atividade</th>
-                            <th class="py-3.5 px-6">Observações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="phasesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-                </table>
-            </div>
-
-            <div class="p-4 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center text-xs font-semibold text-slate-700 px-6">
-                <span id="phasesCountFooter">Exibindo 0 etapas</span>
-            </div>
-        </section>
-
-        <!-- PRIVACY NOTICE -->
-        <section class="bg-slate-100 rounded-2xl p-6 border border-slate-200 text-xs text-slate-600 space-y-2">
-            <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
-                <i class="fa-solid fa-shield-halved text-brand-800"></i> Compromisso com a Privacidade e Transparência
-            </div>
-            <p>
-                Este portal foi desenvolvido para prestação de contas pública aos apoiadores da reconstrução. Em conformidade com as diretrizes de privacidade e proteção de dados, não exibimos nomes completos, dados bancários pessoais ou fotos de comprovantes com informações sensíveis sem expressa autorização.
-            </p>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
-        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
-            <p class="text-slate-300 font-medium">Casa da Mãe do Eliseu — Portal da Transparência</p>
-            <p>Desenvolvido com HTML5, CSS3, JavaScript puro e Tailwind CSS com o auxílio do <strong>Gemini (Canvas)</strong>. Código aberto e auditável.</p>
-            <p class="text-slate-500">Data do Sistema: <span id="footerSystemDate">2026</span></p>
+          </div>
         </div>
-    </footer>
-
-    <!-- MAIN JAVASCRIPT ARCHITECTURE -->
-    <script>
-        const PortalApp = (() => {
-
-            const CONFIG = {
-                currency: 'BRL',
-                locale: 'pt-BR',
-                defaultGoalCents: 5000000,
-                csvPaths: {
-                    donations: 'dados/doacoes.csv',
-                    expenses: 'dados/despesas.csv',
-                    phases: 'dados/fases.csv',
-                    lastUpdatedText: 'dados/atualizado.txt'
-                },
-                githubReceiptsBaseUrl: 'https://github.com/eliseuangelos/portal-transparencia/tree/main/comprovantes/'
-            };
-
-            let state = {
-                goalCents: CONFIG.defaultGoalCents,
-                donations: [],
-                expenses: [],
-                phases: [],
-                lastFetchTime: null
-            };
-
-            const moneyFormatter = new Intl.NumberFormat(CONFIG.locale, {
-                style: 'currency',
-                currency: CONFIG.currency
-            });
-
-            function formatCurrency(cents) {
-                if (isNaN(cents)) cents = 0;
-                return moneyFormatter.format(cents / 100);
-            }
-
-            function toCents(val) {
-                if (typeof val === 'number') return Math.round(val * 100);
-                if (!val) return 0;
-                let cleaned = val.toString().trim();
-                if (cleaned.includes(',') && cleaned.includes('.')) {
-                    cleaned = cleaned.replace(/\./g, '').replace(',', '.');
-                } else if (cleaned.includes(',')) {
-                    cleaned = cleaned.replace(',', '.');
-                }
-                const parsed = parseFloat(cleaned);
-                return isNaN(parsed) ? 0 : Math.round(parsed * 100);
-            }
-
-            function formatDate(dateTimeStr) {
-                if (!dateTimeStr) return '-';
-                try {
-                    const date = new Date(dateTimeStr);
-                    if (isNaN(date.getTime())) return dateTimeStr;
-                    return date.toLocaleString('pt-BR', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-                } catch (e) {
-                    return dateTimeStr;
-                }
-            }
-
-            function formatDateShort(dateTimeStr) {
-                if (!dateTimeStr) return '-';
-                try {
-                    const date = new Date(dateTimeStr);
-                    if (isNaN(date.getTime())) return dateTimeStr;
-                    return date.toLocaleDateString('pt-BR', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: 'numeric'
-                    });
-                } catch (e) {
-                    return dateTimeStr;
-                }
-            }
-
-            function calcularTotalDoacoes() {
-                return state.donations.reduce((acc, d) => acc + (d.valueCents || 0), 0);
-            }
-
-            function calcularTotalDespesas() {
-                return state.expenses
-                    .filter(e => e.status === 'Pago')
-                    .reduce((acc, e) => acc + (e.valueCents || 0), 0);
-            }
-
-            function calcularTotalDespesasPendentes() {
-                return state.expenses
-                    .filter(e => e.status === 'Pendente')
-                    .reduce((acc, e) => acc + (e.valueCents || 0), 0);
-            }
-
-            function calcularSaldo() {
-                return calcularTotalDoacoes() - calcularTotalDespesas();
-            }
-
-            function parseCSV(text) {
-                const lines = text.split(/\r\n|\n/);
-                const result = [];
-                if (lines.length === 0) return result;
-
-                const firstLine = lines[0];
-                const delimiter = firstLine.includes(';') ? ';' : ',';
-
-                for (let i = 0; i < lines.length; i++) {
-                    const line = lines[i].trim();
-                    if (!line) continue;
-
-                    let row = [];
-                    let insideQuote = false;
-                    let entry = '';
-
-                    for (let j = 0; j < line.length; j++) {
-                        const char = line[j];
-                        if (char === '"' || char === "'") {
-                            insideQuote = !insideQuote;
-                        } else if (char === delimiter && !insideQuote) {
-                            row.push(entry.trim());
-                            entry = '';
-                        } else {
-                            entry += char;
-                        }
-                    }
-                    row.push(entry.trim());
-                    row = row.map(f => f.replace(/^["']|["']$/g, ''));
-                    result.push(row);
-                }
-                return result;
-            }
-
-            async function loadCSVData() {
-                try {
-                    showAlert('Carregando dados das tabelas...', 'info');
-                    
-                    const cacheBust = '?t=' + Date.now();
-                    const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
-                    const donationsUrl = basePath + CONFIG.csvPaths.donations + cacheBust;
-                    const expensesUrl = basePath + CONFIG.csvPaths.expenses + cacheBust;
-                    const phasesUrl = basePath + CONFIG.csvPaths.phases + cacheBust;
-                    const updatedTextUrl = basePath + CONFIG.csvPaths.lastUpdatedText + cacheBust;
-
-                    const [resDonations, resExpenses, resPhases, resUpdated] = await Promise.all([
-                        fetch(donationsUrl).catch(() => null),
-                        fetch(expensesUrl).catch(() => null),
-                        fetch(phasesUrl).catch(() => null),
-                        fetch(updatedTextUrl).catch(() => null)
-                    ]);
-
-                    if (resUpdated && resUpdated.ok) {
-                        const updatedDateText = (await resUpdated.text()).trim();
-                        if (updatedDateText) {
-                            document.getElementById('lastUpdateText').textContent = `Este site foi atualizado pela última vez em: ${updatedDateText}`;
-                        } else {
-                            document.getElementById('lastUpdateText').textContent = `Este site foi atualizado pela última vez em: Não informado`;
-                        }
-                    } else {
-                        document.getElementById('lastUpdateText').textContent = `Este site foi atualizado pela última vez em: Indisponível`;
-                    }
-
-                    if (resDonations && resDonations.ok) {
-                        const textDonations = await resDonations.text();
-                        const parsedDonations = parseCSV(textDonations);
-                        const loadedDonations = [];
-                        if (parsedDonations.length > 1) {
-                            for (let i = 1; i < parsedDonations.length; i++) {
-                                const [valor, forma, dataHora, obs] = parsedDonations[i];
-                                const cents = toCents(valor);
-                                if (cents > 0) {
-                                    loadedDonations.push({
-                                        valueCents: cents,
-                                        paymentMethod: (forma && forma.toUpperCase() === 'DINHEIRO') ? 'Dinheiro' : 'PIX',
-                                        dateTime: dataHora || new Date().toISOString(),
-                                        observation: obs || ''
-                                    });
-                                }
-                            }
-                        }
-                        state.donations = loadedDonations;
-                    }
-
-                    if (resExpenses && resExpenses.ok) {
-                        const textExpenses = await resExpenses.text();
-                        const parsedExpenses = parseCSV(textExpenses);
-                        const loadedExpenses = [];
-                        if (parsedExpenses.length > 1) {
-                            for (let i = 1; i < parsedExpenses.length; i++) {
-                                const [descricao, categoria, valor, status, dataHora, comprovante] = parsedExpenses[i];
-                                const cents = toCents(valor);
-                                if (descricao && cents > 0) {
-                                    loadedExpenses.push({
-                                        description: descricao,
-                                        category: categoria || 'Outros',
-                                        valueCents: cents,
-                                        status: (status && status.toLowerCase() === 'pendente') ? 'Pendente' : 'Pago',
-                                        dateTime: dataHora || new Date().toISOString(),
-                                        receipt: comprovante || ''
-                                    });
-                                }
-                            }
-                        }
-                        state.expenses = loadedExpenses;
-                    }
-
-                    if (resPhases && resPhases.ok) {
-                        const textPhases = await resPhases.text();
-                        const parsedPhases = parseCSV(textPhases);
-                        const loadedPhases = [];
-                        if (parsedPhases.length > 1) {
-                            for (let i = 1; i < parsedPhases.length; i++) {
-                                const [data, atividade, observacao] = parsedPhases[i];
-                                if (atividade) {
-                                    loadedPhases.push({
-                                        date: data || '',
-                                        activity: atividade,
-                                        observation: observacao || ''
-                                    });
-                                }
-                            }
-                        }
-                        state.phases = loadedPhases;
-                    }
-
-                    state.lastFetchTime = new Date();
-                    showAlert('Dados sincronizados com sucesso!', 'success');
-                    atualizarDashboard();
-
-                } catch (error) {
-                    console.error('Erro na carga dos CSVs:', error);
-                    showAlert(`Erro ao atualizar dados: ${error.message}`, 'error');
-                }
-            }
-
-            function atualizarDashboard() {
-                const totalArrecadado = calcularTotalDoacoes();
-                const totalDespesasPagas = calcularTotalDespesas();
-                const totalDespesasPendentes = calcularTotalDespesasPendentes();
-                const saldoDisponivel = calcularSaldo();
-                const donationCount = state.donations.length;
-                const averageDonation = donationCount > 0 ? totalArrecadado / donationCount : 0;
-
-                document.getElementById('kpiTotalRaised').textContent = formatCurrency(totalArrecadado);
-                document.getElementById('kpiDonationCount').textContent = `${donationCount} doações confirmadas`;
-
-                document.getElementById('kpiTotalExpenses').textContent = formatCurrency(totalDespesasPagas);
-                const paidCount = state.expenses.filter(e => e.status === 'Pago').length;
-                document.getElementById('kpiPaidExpensesCount').textContent = `${paidCount} despesas quitadas`;
-
-                const balanceEl = document.getElementById('kpiBalance');
-                const saldoCard = document.getElementById('kpiSaldoCard');
-                const saldoIconBg = document.getElementById('kpiSaldoIconBg');
-                
-                balanceEl.textContent = formatCurrency(saldoDisponivel);
-                if (saldoDisponivel < 0) {
-                    balanceEl.className = 'text-2xl font-extrabold text-rose-600';
-                    saldoCard.className = 'bg-rose-50/70 rounded-2xl p-5 border-2 border-rose-300 shadow-sm flex flex-col justify-between';
-                    saldoIconBg.className = 'w-8 h-8 rounded-xl bg-rose-200 text-rose-700 flex items-center justify-center';
-                } else {
-                    balanceEl.className = 'text-2xl font-extrabold text-slate-900';
-                    saldoCard.className = 'bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow';
-                    saldoIconBg.className = 'w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center';
-                }
-
-                document.getElementById('kpiPendingExpenses').textContent = formatCurrency(totalDespesasPendentes);
-                const pendingCount = state.expenses.filter(e => e.status === 'Pendente').length;
-                document.getElementById('kpiPendingExpensesCount').textContent = `${pendingCount} a confirmar`;
-
-                document.getElementById('kpiAverageDonation').textContent = formatCurrency(averageDonation);
-
-                renderDonations();
-                renderExpenses();
-                renderPhases();
-                renderCharts();
-            }
-
-            function renderDonations() {
-                const tbody = document.getElementById('donationsTableBody');
-                tbody.innerHTML = '';
-
-                const search = (document.getElementById('donationSearch').value || '').toLowerCase();
-                const filterPayment = document.getElementById('donationFilterPayment').value;
-                const sortOrder = document.getElementById('donationSort').value;
-                const totalArrecadado = calcularTotalDoacoes();
-
-                let filtered = state.donations.filter(d => {
-                    const matchesPayment = filterPayment === 'ALL' || d.paymentMethod === filterPayment;
-                    const formattedVal = formatCurrency(d.valueCents).toLowerCase();
-                    const formattedDate = formatDate(d.dateTime).toLowerCase();
-                    const obs = (d.observation || '').toLowerCase();
-                    const matchesSearch = formattedVal.includes(search) || formattedDate.includes(search) || d.paymentMethod.toLowerCase().includes(search) || obs.includes(search);
-                    return matchesPayment && matchesSearch;
-                });
-
-                filtered.sort((a, b) => {
-                    if (sortOrder === 'date-desc') return new Date(b.dateTime) - new Date(a.dateTime);
-                    if (sortOrder === 'date-asc') return new Date(a.dateTime) - new Date(b.dateTime);
-                    if (sortOrder === 'value-desc') return b.valueCents - a.valueCents;
-                    if (sortOrder === 'value-asc') return a.valueCents - b.valueCents;
-                    return 0;
-                });
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Nenhuma doação encontrada.</td></tr>`;
-                } else {
-                    filtered.forEach(d => {
-                        const pct = totalArrecadado > 0 ? ((d.valueCents / totalArrecadado) * 100) : 0;
-                        const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-slate-50/80 transition-colors';
-                        
-                        tr.innerHTML = `
-                            <td class="py-3.5 px-6 font-medium text-slate-700 whitespace-nowrap">${formatDate(d.dateTime)}</td>
-                            <td class="py-3.5 px-6 whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold ${d.paymentMethod === 'PIX' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                                    <i class="fa-solid ${d.paymentMethod === 'PIX' ? 'fa-bolt' : 'fa-money-bill-wave'} text-[10px]"></i>
-                                    ${d.paymentMethod}
-                                </span>
-                            </td>
-                            <td class="py-3.5 px-6 font-extrabold text-emerald-800 whitespace-nowrap">${formatCurrency(d.valueCents)}</td>
-                            <td class="py-3.5 px-6 whitespace-nowrap">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-16 bg-slate-100 rounded-full h-2 overflow-hidden border">
-                                        <div class="bg-emerald-500 h-full rounded-full" style="width: ${Math.min(100, pct)}%"></div>
-                                    </div>
-                                    <span class="text-xs font-semibold text-slate-600">${pct.toFixed(2)}%</span>
-                                </div>
-                            </td>
-                            <td class="py-3.5 px-6 text-xs text-slate-600 font-normal">${d.observation || '—'}</td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-
-                document.getElementById('donationsCountFooter').textContent = `Exibindo ${filtered.length} de ${state.donations.length} doações`;
-                document.getElementById('donationsTotalFooter').textContent = formatCurrency(totalArrecadado);
-            }
-
-            function renderExpenses() {
-                const tbody = document.getElementById('expensesTableBody');
-                tbody.innerHTML = '';
-
-                const search = (document.getElementById('expenseSearch').value || '').toLowerCase();
-                const filterCategory = document.getElementById('expenseFilterCategory').value;
-                const filterStatus = document.getElementById('expenseFilterStatus').value;
-
-                const totalPagas = calcularTotalDespesas();
-                const totalPendentes = calcularTotalDespesasPendentes();
-
-                let filtered = state.expenses.filter(e => {
-                    const matchesCategory = filterCategory === 'ALL' || e.category === filterCategory;
-                    const matchesStatus = filterStatus === 'ALL' || e.status === filterStatus;
-                    const matchesSearch = e.description.toLowerCase().includes(search) || 
-                                          (e.receipt && e.receipt.toLowerCase().includes(search)) ||
-                                          formatCurrency(e.valueCents).toLowerCase().includes(search);
-                    return matchesCategory && matchesStatus && matchesSearch;
-                });
-
-                filtered.sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime));
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Nenhuma despesa encontrada.</td></tr>`;
-                } else {
-                    filtered.forEach(e => {
-                        const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-slate-50/80 transition-colors';
-                        const isPaid = e.status === 'Pago';
-
-                        let receiptHtml = '—';
-                        if (e.receipt) {
-                            const isUrl = e.receipt.startsWith('http://') || e.receipt.startsWith('https://');
-                            const linkUrl = isUrl ? e.receipt : (CONFIG.githubReceiptsBaseUrl + encodeURIComponent(e.receipt));
-                            
-                            receiptHtml = `
-                                <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" 
-                                   class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 font-medium text-xs rounded-lg transition-colors border border-slate-200">
-                                    <i class="fa-solid fa-paperclip text-slate-500"></i>
-                                    <span>${e.receipt}</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
-                                </a>
-                            `;
-                        }
-
-                        tr.innerHTML = `
-                            <td class="py-3.5 px-6 font-medium text-slate-600 whitespace-nowrap text-xs">${formatDate(e.dateTime)}</td>
-                            <td class="py-3.5 px-6 font-semibold text-slate-800">${e.description}</td>
-                            <td class="py-3.5 px-6 whitespace-nowrap">
-                                <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-medium rounded-lg">${e.category}</span>
-                            </td>
-                            <td class="py-3.5 px-6 whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                                    <i class="fa-solid ${isPaid ? 'fa-check' : 'fa-clock'} text-[10px]"></i>
-                                    ${e.status}
-                                </span>
-                            </td>
-                            <td class="py-3.5 px-6 font-extrabold ${isPaid ? 'text-rose-700' : 'text-amber-700'} whitespace-nowrap">${formatCurrency(e.valueCents)}</td>
-                            <td class="py-3.5 px-6 text-xs text-slate-600 whitespace-nowrap">${receiptHtml}</td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-
-                document.getElementById('expensesCountFooter').textContent = `Exibindo ${filtered.length} de ${state.expenses.length} despesas`;
-                document.getElementById('expensesPendingFooter').textContent = formatCurrency(totalPendentes);
-                document.getElementById('expensesTotalFooter').textContent = formatCurrency(totalPagas);
-            }
-
-            function renderPhases() {
-                const tbody = document.getElementById('phasesTableBody');
-                tbody.innerHTML = '';
-
-                const search = (document.getElementById('phaseSearch').value || '').toLowerCase();
-
-                let filtered = state.phases.filter(p => {
-                    return p.activity.toLowerCase().includes(search) || 
-                           (p.observation && p.observation.toLowerCase().includes(search)) ||
-                           (p.date && p.date.toLowerCase().includes(search));
-                });
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400 text-xs">Nenhuma etapa cadastrada no CSV.</td></tr>`;
-                } else {
-                    filtered.forEach(p => {
-                        const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-slate-50/80 transition-colors';
-                        
-                        tr.innerHTML = `
-                            <td class="py-3.5 px-6 font-medium text-slate-600 whitespace-nowrap text-xs">${formatDateShort(p.date)}</td>
-                            <td class="py-3.5 px-6 font-semibold text-slate-800">${p.activity}</td>
-                            <td class="py-3.5 px-6 text-xs text-slate-600">${p.observation || '—'}</td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-
-                document.getElementById('phasesCountFooter').textContent = `Exibindo ${filtered.length} de ${state.phases.length} etapas registradas`;
-            }
-
-            function renderCharts() {
-                renderComparisonChart();
-                renderPaymentChart();
-            }
-
-            function renderComparisonChart() {
-                const canvas = document.getElementById('financialComparisonChart');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                
-                const rect = canvas.getBoundingClientRect();
-                canvas.width = rect.width * window.devicePixelRatio || 300;
-                canvas.height = rect.height * window.devicePixelRatio || 150;
-                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-
-                const width = rect.width;
-                const height = rect.height;
-
-                ctx.clearRect(0, 0, width, height);
-
-                const totalArrecadado = calcularTotalDoacoes() / 100;
-                const totalDespesas = calcularTotalDespesas() / 100;
-                const maxVal = Math.max(totalArrecadado, totalDespesas, 100);
-
-                const barWidth = Math.min(80, width / 4);
-                const gap = 40;
-                const startX = (width - (barWidth * 2 + gap)) / 2;
-                const paddingBottom = 40;
-                const chartHeight = height - paddingBottom - 30;
-
-                const h1 = (totalArrecadado / maxVal) * chartHeight;
-                const x1 = startX;
-                const y1 = height - paddingBottom - h1;
-
-                ctx.fillStyle = '#166534';
-                ctx.beginPath();
-                ctx.roundRect(x1, y1, barWidth, h1, [8, 8, 0, 0]);
-                ctx.fill();
-
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(moneyFormatter.format(totalArrecadado), x1 + barWidth / 2, y1 - 8);
-
-                ctx.fillStyle = '#64748b';
-                ctx.font = '500 11px Inter, sans-serif';
-                ctx.fillText('Arrecadado', x1 + barWidth / 2, height - 15);
-
-                const h2 = (totalDespesas / maxVal) * chartHeight;
-                const x2 = startX + barWidth + gap;
-                const y2 = height - paddingBottom - h2;
-
-                ctx.fillStyle = '#e11d48';
-                ctx.beginPath();
-                ctx.roundRect(x2, y2, barWidth, h2, [8, 8, 0, 0]);
-                ctx.fill();
-
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 12px Inter, sans-serif';
-                ctx.fillText(moneyFormatter.format(totalDespesas), x2 + barWidth / 2, y2 - 8);
-
-                ctx.fillStyle = '#64748b';
-                ctx.font = '500 11px Inter, sans-serif';
-                ctx.fillText('Despesas Pagas', x2 + barWidth / 2, height - 15);
-            }
-
-            function renderPaymentChart() {
-                const canvas = document.getElementById('paymentMethodsChart');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-
-                const rect = canvas.getBoundingClientRect();
-                canvas.width = rect.width * window.devicePixelRatio || 200;
-                canvas.height = rect.height * window.devicePixelRatio || 200;
-                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-
-                const width = rect.width;
-                const height = rect.height;
-
-                ctx.clearRect(0, 0, width, height);
-
-                let pixCents = 0;
-                let cashCents = 0;
-
-                state.donations.forEach(d => {
-                    if (d.paymentMethod === 'PIX') pixCents += d.valueCents;
-                    else cashCents += d.valueCents;
-                });
-
-                const total = pixCents + cashCents;
-                const centerX = width / 2;
-                const centerY = height / 2 - 10;
-                const radius = Math.min(width, height) / 3;
-
-                if (total === 0) {
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.font = '12px Inter, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('Sem doações salvas', centerX, centerY);
-                    return;
-                }
-
-                const pixAngle = (pixCents / total) * Math.PI * 2;
-
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, 0, pixAngle);
-                ctx.closePath();
-                ctx.fillStyle = '#10b981';
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, pixAngle, Math.PI * 2);
-                ctx.closePath();
-                ctx.fillStyle = '#f59e0b';
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, radius * 0.55, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.fill();
-
-                const pixPct = ((pixCents / total) * 100).toFixed(1);
-                const cashPct = ((cashCents / total) * 100).toFixed(1);
-
-                ctx.font = 'bold 11px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#065f46';
-                ctx.fillText(`PIX: ${pixPct}%`, centerX, height - 25);
-                ctx.fillStyle = '#92400e';
-                ctx.fillText(`Dinheiro: ${cashPct}%`, centerX, height - 10);
-            }
-
-            function downloadFile(content, fileName, mimeType) {
-                const blob = new Blob([content], { type: mimeType });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = fileName;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }
-
-            function exportDonationsCSV() {
-                let csv = 'valor,forma_pagamento,data_hora,observacao\n';
-                state.donations.forEach(d => {
-                    const val = (d.valueCents / 100).toFixed(2);
-                    const obs = (d.observation || '').replace(/"/g, '""');
-                    csv += `"${val}","${d.paymentMethod}","${d.dateTime}","${obs}"\n`;
-                });
-                downloadFile(csv, 'doacoes.csv', 'text/csv;charset=utf-8;');
-            }
-
-            function exportExpensesCSV() {
-                let csv = 'descricao,categoria,valor,status,data_hora,comprovante\n';
-                state.expenses.forEach(e => {
-                    const val = (e.valueCents / 100).toFixed(2);
-                    const desc = e.description.replace(/"/g, '""');
-                    const receipt = (e.receipt || '').replace(/"/g, '""');
-                    csv += `"${desc}","${e.category}","${val}","${e.status}","${e.dateTime}","${receipt}"\n`;
-                });
-                downloadFile(csv, 'despesas.csv', 'text/csv;charset=utf-8;');
-            }
-
-            function showAlert(message, type = 'info') {
-                const alertBox = document.getElementById('alertBox');
-                const alertTitle = document.getElementById('alertTitle');
-                const alertMessage = document.getElementById('alertMessage');
-                const alertIcon = document.getElementById('alertIcon');
-
-                alertMessage.textContent = message;
-
-                if (type === 'error') {
-                    alertBox.className = 'rounded-2xl p-4 border flex items-start gap-3 shadow-sm bg-rose-50 border-rose-200 text-rose-900';
-                    alertTitle.textContent = 'Aviso de Erro';
-                    alertIcon.className = 'fa-solid fa-triangle-exclamation text-xl text-rose-600 mt-0.5';
-                } else if (type === 'success') {
-                    alertBox.className = 'rounded-2xl p-4 border flex items-start gap-3 shadow-sm bg-emerald-50 border-emerald-200 text-emerald-900';
-                    alertTitle.textContent = 'Sucesso';
-                    alertIcon.className = 'fa-solid fa-circle-check text-xl text-emerald-600 mt-0.5';
-                } else {
-                    alertBox.className = 'rounded-2xl p-4 border flex items-start gap-3 shadow-sm bg-blue-50 border-blue-200 text-blue-900';
-                    alertTitle.textContent = 'Informação';
-                    alertIcon.className = 'fa-solid fa-circle-info text-xl text-blue-600 mt-0.5';
-                }
-
-                alertBox.classList.remove('hidden');
-            }
-
-            function hideAlert() {
-                document.getElementById('alertBox').classList.add('hidden');
-            }
-
-            function init() {
-                document.getElementById('footerSystemDate').textContent = new Date().getFullYear();
-                window.addEventListener('resize', () => renderCharts());
-                loadCSVData();
-            }
-
-            return {
-                init,
-                loadCSVData,
-                renderDonations,
-                renderExpenses,
-                renderPhases,
-                exportDonationsCSV,
-                exportExpensesCSV,
-                hideAlert
-            };
-
-        })();
-
-        window.addEventListener('DOMContentLoaded', PortalApp.init);
-    </script>
+      </div>
+    </section>
+
+    <!-- Etapas da obra -->
+    <section class="section" id="etapas" aria-labelledby="etapas-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="etapas-titulo">Etapas da obra</h2>
+          <p class="section__desc">Registro do andamento da reconstrução.</p>
+        </header>
+
+        <div class="panel table-panel">
+          <div class="table-panel__toolbar" role="search" aria-label="Filtrar etapas">
+            <div class="field field--search">
+              <label class="field__label" for="phaseSearch">Buscar</label>
+              <div class="input-wrap">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg>
+                <input class="input input--search" type="search" id="phaseSearch" placeholder="Atividade, data ou observação" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <ol class="timeline" id="phasesList">
+            <li class="timeline__empty">Carregando etapas…</li>
+          </ol>
+          <div class="table-panel__footer">
+            <p id="phasesCountFooter" aria-live="polite">Carregando…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agradecimento -->
+    <section class="section" aria-label="Agradecimento">
+      <div class="container">
+        <figure class="gratitude">
+          <blockquote>
+            <p>A cada pessoa que contribui, nossa gratidão. Cada gesto de generosidade representa esperança e nos aproxima da reconstrução deste lar. Que Deus abençoe cada coração solidário e retribua todo ato de amor.</p>
+          </blockquote>
+          <figcaption>Eliseu Fernandes Laurindo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dúvidas -->
+    <section class="section" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="duvidas-titulo">Perguntas frequentes</h2>
+        </header>
+
+        <div class="faq-layout">
+          <div class="faq">
+            <details>
+              <summary>Como faço para doar?</summary>
+              <div class="faq__answer">
+                <p>Use a chave Pix do tipo celular <span class="mono">(47) 98495-1813</span>, em nome de Eliseu Fernandes Laurindo, na Caixa Econômica Federal. Para doar em dinheiro, combine pelo WhatsApp.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Como sei que o Pix vai para a pessoa certa?</summary>
+              <div class="faq__answer">
+                <p>Antes de concluir, o aplicativo do seu banco mostra o nome de quem vai receber e a instituição. Confira se aparecem Eliseu Fernandes Laurindo e Caixa Econômica Federal. Se algo estiver diferente, não confirme e pergunte pelo WhatsApp.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Minha doação aparece no portal?</summary>
+              <div class="faq__answer">
+                <p>As doações são lançadas manualmente na lista de doações, com data, hora, forma de pagamento e valor, sem o nome de quem doou. Por isso, uma doação recente pode levar algum tempo para aparecer. A data da última atualização fica no topo da página.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Onde vejo os comprovantes das despesas?</summary>
+              <div class="faq__answer">
+                <p>Na lista de despesas, toque ou clique no nome do arquivo do comprovante para abri-lo, quando ele estiver disponível.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Posso baixar os dados?</summary>
+              <div class="faq__answer">
+                <p>Sim. Os botões Baixar planilha geram arquivos CSV com todas as doações e despesas, que abrem no Excel, no Google Planilhas ou no LibreOffice.</p>
+              </div>
+            </details>
+          </div>
+
+          <aside class="panel contact-card" aria-labelledby="contato-titulo">
+            <h3 id="contato-titulo">Ainda tem dúvidas?</h3>
+            <p>Fale diretamente com Eliseu pelo WhatsApp para informações sobre a campanha, as doações ou a obra.</p>
+            <a class="btn btn--whatsapp btn--block" href="https://wa.me/5547984951813?text=Ol%C3%A1%2C%20Eliseu!%20Vim%20pelo%20Portal%20da%20Transpar%C3%AAncia%20e%20gostaria%20de%20uma%20informa%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-whatsapp"></use></svg>WhatsApp <span class="mono">(47) 98495-1813</span><span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre o portal -->
+    <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="sobre-titulo">Sobre o portal</h2>
+        </header>
+
+        <div class="about-grid">
+          <article class="panel info-block">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-balance"></use></svg>O projeto</h3>
+            <p>O Portal da Transparência Solidária foi criado por Eliseu Fernandes Laurindo para prestar contas da campanha de reconstrução da casa da mãe dele. Reúne em um só lugar as doações recebidas, as despesas realizadas, o saldo disponível e o andamento da obra.</p>
+            <p>É um produto do ecossistema Executive Digital.</p>
+          </article>
+
+          <article class="panel info-block" id="como-usar">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-question"></use></svg>Como usar</h3>
+            <ul>
+              <li>Use a busca e os filtros de cada tabela para encontrar valores, datas ou observações.</li>
+              <li>Abra um comprovante tocando no nome do arquivo, na tabela de despesas.</li>
+              <li>Use Baixar planilha para salvar os dados em CSV.</li>
+              <li>Use Atualizar dados, no topo, para recarregar as informações publicadas.</li>
+              <li>O botão com a lua ou o sol alterna entre o tema claro e o escuro.</li>
+            </ul>
+          </article>
+
+          <article class="panel info-block" id="privacidade">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield"></use></svg>Privacidade</h3>
+            <ul>
+              <li>Não há cadastro, formulário, login, cookies nem ferramentas de análise de audiência.</li>
+              <li>As doações aparecem sem o nome de quem doou.</li>
+              <li>Nome, WhatsApp e chave Pix do responsável são publicados por ele, para receber contribuições.</li>
+              <li>O portal guarda no seu navegador apenas a escolha de tema, se você usar esse botão. Para apagá-la, limpe os dados deste site nas configurações do navegador.</li>
+              <li>A página é hospedada no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP. O botão de WhatsApp leva ao serviço da Meta.</li>
+            </ul>
+          </article>
+
+          <article class="panel info-block" id="acessibilidade">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-a11y"></use></svg>Acessibilidade</h3>
+            <p>O portal foi revisado tendo como referência as diretrizes WCAG 2.2, nível AA: navegação completa por teclado, foco visível, contraste adequado, descrição em texto para os gráficos e respeito à preferência por menos movimento.</p>
+            <p>Encontrou alguma dificuldade? Avise pelo WhatsApp.</p>
+          </article>
+
+          <article class="panel info-block info-block--wide" id="ficha-tecnica">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-steps"></use></svg>Ficha técnica</h3>
+            <dl class="spec">
+              <dt>Produto</dt><dd>Portal da Transparência Solidária</dd>
+              <dt>Categoria</dt><dd>Prestação de contas de campanha solidária</dd>
+              <dt>Criador</dt><dd>Eliseu Fernandes Laurindo, Executive Digital</dd>
+              <dt>Versão</dt><dd><span class="mono">2.0.0</span>, de <span class="mono">09/12/2026</span></dd>
+              <dt>Dados atualizados em</dt><dd><span class="mono" data-updated>—</span></dd>
+              <dt>Tecnologias</dt><dd>HTML, CSS e JavaScript, sem frameworks. Os dados vêm de planilhas CSV publicadas junto com o site.</dd>
+              <dt>Funcionamento</dt><dd>On-line, hospedado no GitHub Pages. Precisa de JavaScript para montar tabelas e gráficos.</dd>
+              <dt>Compatibilidade</dt><dd>Feito para as versões atuais de Chrome, Edge, Firefox e Safari, no computador e no celular.</dd>
+              <dt>Código-fonte</dt><dd><a href="https://github.com/eliseuangelos/portal-transparencia" target="_blank" rel="noopener noreferrer">github.com/eliseuangelos/portal-transparencia<span class="visually-hidden"> (abre em nova aba)</span></a></dd>
+              <dt>Créditos</dt><dd>Fontes Inter e IBM Plex Mono (SIL Open Font License 1.1). Ícones Font Awesome Free 6.5.1 (CC BY 4.0). Desenvolvimento assistido por IA: Gemini na versão 1 e Claude na versão 2.</dd>
+              <dt>Licença do código</dt><dd>Ainda não definida pelo autor.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="ed-wordmark"><span class="ed-wordmark__mark" aria-hidden="true"></span>EXECUTIVE DIGITAL</p>
+          <p class="ed-signature">Tecnologia prática. Experiências digitais com propósito.</p>
+          <p class="footer__product">Portal da Transparência Solidária, versão 2.0.0. Criado por Eliseu Fernandes Laurindo.</p>
+        </div>
+        <nav aria-label="Rodapé: seções">
+          <p class="footer__title">Portal</p>
+          <ul class="footer__links">
+            <li><a href="#resumo">Resumo financeiro</a></li>
+            <li><a href="#doacoes">Doações</a></li>
+            <li><a href="#despesas">Despesas</a></li>
+            <li><a href="#etapas">Etapas da obra</a></li>
+            <li><a href="#contribuir">Contribuir</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rodapé: informações">
+          <p class="footer__title">Informações</p>
+          <ul class="footer__links">
+            <li><a href="#como-usar">Como usar</a></li>
+            <li><a href="#privacidade">Privacidade</a></li>
+            <li><a href="#acessibilidade">Acessibilidade</a></li>
+            <li><a href="https://wa.me/5547984951813" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-whatsapp"></use></svg>WhatsApp<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://github.com/eliseuangelos/portal-transparencia" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github"></use></svg>Código-fonte<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="footerSystemDate">2026</span> Eliseu Fernandes Laurindo. Executive Digital.</p>
+        <p>Dados atualizados em <span class="mono" data-updated>—</span></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
